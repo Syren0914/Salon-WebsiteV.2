@@ -62,7 +62,14 @@ export interface GalleryPhoto {
   caption?: string;
 }
 export const GALLERY: GalleryPhoto[] = [
+  { src: '/gallery/treatment-room-mandala.jpg', alt: 'Treatment room with the mandala wall, soft lighting and facial equipment', caption: 'The treatment room' },
   { src: '/owner.jpg', alt: 'Zula, founder of Glow Organic, in the studio', caption: 'Zula, Master Esthetician & Tibetan Reiki Healer' },
+  { src: '/gallery/hallway-arch.jpg', alt: 'Softly lit studio hallway leading to an arched mirror', caption: 'A calm welcome' },
+  { src: '/gallery/treatment-room-green.jpg', alt: 'Treatment bed beneath the mandala wall with green accent lighting', caption: 'Relax · Rejuvenate · Glow' },
+  { src: '/gallery/body-contouring-result.jpg', alt: 'Before and after a body contouring treatment on the abdomen', caption: 'Body contouring: before & after' },
+  { src: '/gallery/zula-portrait.jpg', alt: 'Portrait of Zula outdoors among green leaves', caption: 'Zula' },
+  { src: '/gallery/treatment-room-arch.jpg', alt: 'Treatment room with an arched mirror, plants and natural light', caption: 'Studio details' },
+  { src: '/gallery/studio-entrance.jpg', alt: 'Studio entrance, suite 119 at 1604 Village Market Blvd SE, Leesburg', caption: 'Find us at Suite 119' },
 ];
 
 export const NAVIGATION_LINKS = [

@@ -97,7 +97,7 @@ const Gallery: React.FC = () => {
               <div className="absolute -right-16 -bottom-16 w-56 h-56 text-gold-400/25 pointer-events-none">
                 <Mandala className="w-full h-full" />
               </div>
-              <p className="relative font-serif text-3xl text-white mb-3">More photos coming soon</p>
+              <p className="relative font-serif text-3xl text-white mb-3">{SOCIAL_LINKS.instagram ? 'See more on Instagram' : 'More photos coming soon'}</p>
               <p className="relative text-sm font-light text-cream-200/75 mb-8 leading-relaxed">
                 {SOCIAL_LINKS.instagram
                   ? 'Follow along on Instagram for new treatments, results and studio moments.'
