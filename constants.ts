@@ -52,7 +52,23 @@ export interface Review {
   text: string;
   date?: string; // e.g. 'October 2026'
 }
-export const REVIEWS: Review[] = [];
+export const REVIEWS: Review[] = [
+  {
+    name: 'Luci Volpert',
+    rating: 5,
+    text: 'I have been receiving facials from Zula for the past 6 months and highly recommend her services. Her depth of knowledge, experience, and care she takes is truly an amazing experience.',
+  },
+  {
+    name: 'Sori A',
+    rating: 5,
+    text: "I've been getting my facials and other treatments with Zula for 14 years, and I truly wouldn't trust anyone else with my sensitive skin. Her expertise, knowledge and care have kept my complexion healthy and glowing through every stage of…",
+  },
+  {
+    name: 'Ava',
+    rating: 5,
+    text: "I visit Zula almost every month for about four years and I couldn’t be more impressed with the experience. She is incredibly polite, professional, and truly dedicated to her job.",
+  },
+];
 
 // ── Gallery ──────────────────────────────────────────────────
 // Put photos in /public/gallery/ and list them here (newest first).

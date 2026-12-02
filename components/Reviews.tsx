@@ -34,7 +34,7 @@ const Reviews: React.FC = () => {
         </Reveal>
 
         {REVIEWS.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
             {REVIEWS.map((review, idx) => (
               <Reveal key={`${review.name}-${idx}`} delay={(idx % 3) * 0.1}>
                 <figure className="relative h-full bg-white rounded-[1.75rem] border border-cream-200 p-8 shadow-[0_20px_50px_-35px_rgba(15,41,34,0.35)] flex flex-col">
