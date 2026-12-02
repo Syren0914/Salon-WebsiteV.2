@@ -7,7 +7,11 @@ import About from './components/About';
 import Owner from './components/Owner';
 import Contact from './components/Contact';
 import AdminPanel from './components/AdminPanel';
-import Loader from './components/Loader';
+import Gallery from './components/Gallery';
+import Offer from './components/Offer';
+import Reviews from './components/Reviews';
+import MobileBookBar from './components/MobileBookBar';
+import Packages from './components/Packages';
 
 // After "Sign in with Google", Supabase sends the browser back with the sign-in
 // result in the URL (#access_token=... or error=...) instead of #AdminPanel.
@@ -26,17 +30,14 @@ const readAuthReturn = () => {
 };
 
 const isAdminHash = () => window.location.hash.startsWith('#AdminPanel');
+const isGalleryHash = () => window.location.hash === '#gallery';
 
 const App: React.FC = () => {
   const [authReturn] = React.useState(readAuthReturn);
   const [isAdminPage, setIsAdminPage] = React.useState(isAdminHash() || authReturn.isReturn);
-  const [showLoader, setShowLoader] = React.useState(true);
+  const [isGalleryPage, setIsGalleryPage] = React.useState(isGalleryHash());
 
   React.useEffect(() => {
-    const loaderTimer = setTimeout(() => {
-      setShowLoader(false);
-    }, 1500); // Slightly longer than the internal loader timer to ensure smooth transition
-
     const handleHashChange = () => {
       // Supabase clears the sign-in tokens from the URL once it has read them.
       // Stay on the admin page when that happens instead of dropping to the home page.
@@ -46,12 +47,16 @@ const App: React.FC = () => {
         return;
       }
       setIsAdminPage(isAdminHash());
+      const nowGallery = isGalleryHash();
+      setIsGalleryPage((wasGallery) => {
+        if (wasGallery !== nowGallery) window.scrollTo(0, 0);
+        return nowGallery;
+      });
     };
 
     window.addEventListener('hashchange', handleHashChange);
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
-      clearTimeout(loaderTimer);
     };
   }, [authReturn.isReturn]);
 
@@ -65,16 +70,26 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden selection:bg-sage-200 selection:text-sage-900">
-      {showLoader && <Loader />}
       <Navbar />
-      <main className={`transition-opacity duration-1000 ${showLoader ? 'opacity-0' : 'opacity-100'}`}>
-        <Hero />
-        <Services />
-        <Machines />
-        <About />
-        <Owner />
-        <Contact />
-      </main>
+      {isGalleryPage ? (
+        <main>
+          <Gallery />
+          <Contact />
+        </main>
+      ) : (
+        <main>
+          <Hero />
+          <Offer />
+          <Services />
+          <Packages />
+          <Machines />
+          <About />
+          <Owner />
+          <Reviews />
+          <Contact />
+        </main>
+      )}
+      <MobileBookBar />
     </div>
   );
 };

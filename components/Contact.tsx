@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from '../types';
-import { Mail, MapPin, Phone, CalendarCheck, ArrowUpRight } from 'lucide-react';
+import { Mail, MapPin, CalendarCheck, ArrowUpRight, Instagram, Star, Images } from 'lucide-react';
+import { SOCIAL_LINKS } from '../constants';
 import Reveal from './Reveal';
 
 const Contact: React.FC = () => {
@@ -37,7 +38,7 @@ const Contact: React.FC = () => {
                    </div>
                    <div>
                      <h4 className="text-lg font-serif text-white mb-2">Inquiries</h4>
-                     <p className="leading-relaxed"><a href="mailto:hello@gloworganic.com" className="hover:text-white transition-colors">hello@gloworganic.com</a><br/><a href="tel:+17035019963" className="hover:text-white transition-colors">+1 (703) 501-9963</a></p>
+                     <p className="leading-relaxed"><a href="mailto:glow.organic.sk@gmail.com" className="hover:text-white transition-colors">glow.organic.sk@gmail.com</a><br/><a href="tel:+17035019963" className="hover:text-white transition-colors">+1 (703) 501-9963</a></p>
                    </div>
                  </div>
 
@@ -51,6 +52,22 @@ const Contact: React.FC = () => {
                      <p className="leading-relaxed">Wednesday <br/>10:00 AM - 4:00 PM</p>
                    </div>
                  </div>
+              </div>
+
+              <div className="mt-14 flex flex-wrap gap-3">
+                {SOCIAL_LINKS.instagram && (
+                  <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-forest-700 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream-200 hover:border-sage-400 hover:text-white transition-colors">
+                    <Instagram className="w-4 h-4 text-sage-400" /> Instagram
+                  </a>
+                )}
+                {SOCIAL_LINKS.googleReviews && (
+                  <a href={SOCIAL_LINKS.googleReviews} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-forest-700 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream-200 hover:border-sage-400 hover:text-white transition-colors">
+                    <Star className="w-4 h-4 text-sage-400" /> Google Reviews
+                  </a>
+                )}
+                <a href="#gallery" className="inline-flex items-center gap-2 rounded-full border border-forest-700 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-cream-200 hover:border-sage-400 hover:text-white transition-colors">
+                  <Images className="w-4 h-4 text-sage-400" /> Gallery
+                </a>
               </div>
 
             </div>
@@ -142,7 +159,13 @@ const Contact: React.FC = () => {
                </div>
             </a>
           </div>
-          <p className="mt-4 md:mt-0 normal-case tracking-normal font-serif italic text-base text-forest-500">Relax · Rejuvenate · Glow</p>
+          <div className="mt-4 md:mt-0 flex items-center gap-6">
+            {SOCIAL_LINKS.instagram && (
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-cream-200 transition-colors"><Instagram className="w-4 h-4" /></a>
+            )}
+            <a href="#gallery" className="hover:text-cream-200 transition-colors">Gallery</a>
+            <span className="normal-case tracking-normal font-serif italic text-base">Relax · Rejuvenate · Glow</span>
+          </div>
         </div>
       </div>
     </section>

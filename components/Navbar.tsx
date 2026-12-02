@@ -18,24 +18,40 @@ const Navbar: React.FC = () => {
     e.preventDefault();
     setIsOpen(false);
     
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    
-    if (element) {
-      const offset = 100; // Height of navbar plus some breathing room
-      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-      const offsetPosition = elementPosition - offset;
+    // The gallery is its own page: switch to it instead of scrolling.
+    if (href === '#gallery') {
+      window.location.hash = 'gallery';
+      return;
+    }
 
+    const targetId = href.replace('#', '');
+    const scrollToTarget = () => {
+      const element = document.getElementById(targetId);
+      if (!element) return false;
+      const offset = 100; // Height of navbar plus some breathing room
       window.scrollTo({
-        top: offsetPosition,
+        top: element.getBoundingClientRect().top + window.scrollY - offset,
         behavior: 'smooth'
       });
+      return true;
+    };
+
+    // On the gallery page the home sections aren't rendered yet: go home, then scroll.
+    if (!scrollToTarget()) {
+      history.pushState(null, '', window.location.pathname);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      setTimeout(scrollToTarget, 80);
     }
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
     setIsOpen(false);
+    if (window.location.hash === '#gallery') {
+      history.pushState(null, '', window.location.pathname);
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -67,8 +83,8 @@ const Navbar: React.FC = () => {
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-10">
-            <div className="flex space-x-8">
+          <div className="hidden lg:flex items-center gap-8 xl:gap-10">
+            <div className="flex space-x-6 xl:space-x-8">
               {NAVIGATION_LINKS.map((link) => (
                 <a
                   key={link.label}

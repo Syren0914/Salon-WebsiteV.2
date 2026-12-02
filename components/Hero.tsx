@@ -4,7 +4,7 @@ import { ArrowDown, MapPin } from 'lucide-react';
 import Reveal from './Reveal';
 import Mandala from './Mandala';
 
-const BOOKING_URL = 'https://book.squareup.com/appointments/y2pscmw5yy6gci/location/L0VK989FSAD40/services';
+import { BOOKING_URL } from '../constants';
 
 const Hero: React.FC = () => {
   const [loaded, setLoaded] = useState(false);

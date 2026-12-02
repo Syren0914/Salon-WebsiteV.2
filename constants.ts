@@ -1,12 +1,76 @@
 import { Service, Testimonial, NavLink } from './types';
 import { Leaf, Droplets, Sun, Sparkles, Zap, Wind, Waves } from 'lucide-react';
 
+export const BOOKING_URL =
+  'https://book.squareup.com/appointments/y2pscmw5yy6gci/location/L0VK989FSAD40/services';
+
+// ── Links ─────────────────────────────────────────────────────
+// Leave a link as '' to hide it on the site.
+export const SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/gloworganic8/',
+  googleReviews: 'https://maps.app.goo.gl/36LT1qP6yiDMqoGM7',
+};
+
+// ── First-visit offer (applies to all services) ──────────────
+export const FIRST_VISIT_OFFER = {
+  enabled: true,
+  percent: 20,
+};
+
+// ── Packages ─────────────────────────────────────────────────
+export interface TreatmentPackage {
+  name: string;
+  sessions: number;
+  price: string;
+  savings?: string; // short badge, e.g. '10% off'
+  includes: string[];
+  description?: string;
+  note?: string; // small print under the buttons
+}
+export const PACKAGES: TreatmentPackage[] = [
+  {
+    name: 'PRX Package',
+    sessions: 4,
+    price: '$930',
+    savings: '10% off',
+    description: 'A course of four PRX biostimulator treatments for smoother, brighter, firmer-looking skin.',
+    includes: [
+      '4 PRX treatments',
+      '10% off the individual treatment price',
+      'Home care products worth $150 included',
+    ],
+    note: 'The first-visit 20% offer does not apply to packages.',
+  },
+];
+
+// ── Reviews ──────────────────────────────────────────────────
+// Copy reviews word for word from her Google Business page.
+// The section shows a "Read our reviews on Google" card until this list has entries.
+export interface Review {
+  name: string;
+  rating: number; // 1-5
+  text: string;
+  date?: string; // e.g. 'October 2026'
+}
+export const REVIEWS: Review[] = [];
+
+// ── Gallery ──────────────────────────────────────────────────
+// Put photos in /public/gallery/ and list them here (newest first).
+export interface GalleryPhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+export const GALLERY: GalleryPhoto[] = [
+  { src: '/owner.jpg', alt: 'Zula, founder of Glow Organic, in the studio', caption: 'Zula, Master Esthetician & Tibetan Reiki Healer' },
+];
+
 export const NAVIGATION_LINKS = [
-  { label: 'Home', href: `#${NavLink.HOME}` },
   { label: 'Menu', href: `#${NavLink.SERVICES}` },
-  { label: 'Technology', href: '#technology' },
+  { label: 'Packages', href: '#packages' },
   { label: 'Philosophy', href: `#${NavLink.ABOUT}` },
   { label: 'Founder', href: '#founder' },
+  { label: 'Gallery', href: '#gallery' },
   { label: 'Contact', href: `#${NavLink.CONTACT}` },
 ];
 
