@@ -275,3 +275,48 @@ export const pushToSquare = async (
 
   return { success: true };
 };
+
+export interface SquareUpsertInput {
+  /** Omit to create a brand-new bookable service in Square. */
+  squareItemId?: string;
+  title?: string;
+  description?: string;
+  price?: string;
+  duration?: string;
+}
+
+/**
+ * Create or update a service in Square Appointments (admin only).
+ * Calls the square-upsert edge function, which checks the caller is an admin.
+ *
+ * - With squareItemId: pushes name, description, price and duration to Square.
+ * - Without: creates a new bookable Square service and returns its ID.
+ */
+export const upsertInSquare = async (
+  input: SquareUpsertInput
+): Promise<{ success: boolean; squareItemId?: string; error?: string }> => {
+  const supabase = getSupabaseClient();
+  if (!supabase) return { success: false, error: 'Supabase not configured' };
+
+  const { data, error } = await supabase.functions.invoke('square-upsert', {
+    body: input,
+  });
+
+  if (error) {
+    // Non-2xx responses carry the real reason in the response body.
+    let detail = '';
+    try {
+      const body = await (error as any).context?.json?.();
+      detail = body?.error || '';
+    } catch {
+      // ignore – fall back to the generic message
+    }
+    return {
+      success: false,
+      error: detail || error.message || 'Failed to reach Square',
+    };
+  }
+
+  if (data?.error) return { success: false, error: data.error };
+  return { success: true, squareItemId: data?.squareItemId };
+};

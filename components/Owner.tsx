@@ -3,7 +3,7 @@ import Reveal from './Reveal';
 
 const Owner: React.FC = () => {
   return (
-    <section className="py-32 bg-white relative overflow-hidden">
+    <section id="founder" className="py-24 md:py-32 bg-white relative overflow-hidden">
         {/* Background Decorative Elements */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-sage-50 rounded-bl-full -mr-16 -mt-16 z-0 opacity-50"></div>
         <div className="absolute bottom-0 left-0 w-96 h-96 bg-cream-50 rounded-tr-full -ml-24 -mb-24 z-0 opacity-50"></div>
@@ -17,7 +17,7 @@ const Owner: React.FC = () => {
                {/* Image Frame */}
                <div className="relative aspect-[3/4] overflow-hidden rounded-[3rem] shadow-2xl shadow-forest-900/10">
                   <img 
-                     src="/about.jpeg" 
+                     src="/owner.jpg" 
                      alt="Zula, Founder of Glow Organic" 
                      className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
                   />
@@ -46,6 +46,10 @@ const Owner: React.FC = () => {
               <h2 className="text-5xl md:text-6xl font-serif text-forest-900 mb-6 leading-none">
                 Zula <br/><span className="italic text-sage-600 font-light">Owner & Founder</span>
               </h2>
+
+              <p className="text-sage-600 font-bold tracking-widest uppercase text-xs leading-relaxed mb-8">
+                Master Esthetician | Tibetan Reiki Healer | Holistic Beauty & Wellness Practitioner
+              </p>
               
               <div className="space-y-6 text-forest-900/80 font-light leading-relaxed text-lg border-l-2 border-cream-200 pl-6 md:pl-0 md:border-none">
                 <p>
@@ -59,7 +63,7 @@ const Owner: React.FC = () => {
 
                 <h4 className="text-xl font-serif text-forest-900 mt-8 mb-2">My Passion</h4>
                 <p>
-                  At Glow Organic, my mission is to empower my clients to embrace their inherent glow. I am committed to continuous education in the latest skincare techniques and trends, ensuring that you receive the highest quality care and the best results possible.
+                  At Glow Organic, my mission is to empower clients to embrace their natural glow through personalized skincare and holistic wellness. I am committed to continuous education in the latest skincare techniques and trends, ensuring the highest quality care. By combining advanced esthetic treatments with Tibetan Reiki and energy healing services, I strive to nurture not only your skin but also your mind, body, and spirit, creating a beautiful balance of inner harmony and outer radiance.
                 </p>
               </div>
 

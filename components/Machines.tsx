@@ -77,7 +77,7 @@ const Machines: React.FC = () => {
         <div className="mt-24 border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-white/20 text-xs font-mono uppercase tracking-widest">
            <span>Glow Organic Technology Suite</span>
            <span className="hidden md:inline">est. 2024</span>
-           <span>San Francisco, CA</span>
+           <span>Leesburg, VA</span>
         </div>
 
       </div>

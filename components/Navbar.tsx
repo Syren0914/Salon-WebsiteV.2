@@ -58,16 +58,17 @@ const Navbar: React.FC = () => {
             </div>
             <a 
               href="#AdminPanel" 
-              className="text-sage-500 opacity-60 hover:opacity-100 hover:text-forest-900 transition-all duration-300 transform hover:scale-110 px-2"
+              className="text-sage-500 opacity-40 hover:opacity-100 hover:text-forest-900 transition-all duration-300 px-1"
               title="Admin Portal"
+              aria-label="Admin Portal"
             >
-               <Leaf className="w-5 h-5 animate-pulse" />
+               <Leaf className="w-4 h-4" />
             </a>
           </div>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-12">
-            <div className="flex space-x-10">
+          <div className="hidden lg:flex items-center gap-10">
+            <div className="flex space-x-8">
               {NAVIGATION_LINKS.map((link) => (
                 <a
                   key={link.label}
@@ -92,7 +93,7 @@ const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center">
+          <div className="lg:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="text-forest-900 hover:text-sage-600 focus:outline-none transition-colors"
@@ -105,7 +106,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       <div 
-        className={`md:hidden absolute top-0 left-0 w-full h-screen bg-cream-50 z-40 flex flex-col justify-center items-center transition-all duration-500 ease-in-out ${
+        className={`lg:hidden absolute top-0 left-0 w-full h-screen bg-cream-50 z-40 flex flex-col justify-center items-center transition-all duration-500 ease-in-out ${
           isOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-full pointer-events-none'
         }`}
       >

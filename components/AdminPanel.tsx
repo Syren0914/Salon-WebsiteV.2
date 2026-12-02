@@ -4,15 +4,20 @@ import type { Session } from '@supabase/supabase-js';
 import { ServiceCategory, ServiceItem } from '../types';
 import { getSupabaseClient } from '../services/supabaseClient';
 import { useServiceMenu } from '../services/useServiceMenu';
-import { syncSquarePrices, pushToSquare, SyncResult } from '../services/squareService';
+import { syncSquarePrices, upsertInSquare, SyncResult } from '../services/squareService';
 
-const AdminPanel: React.FC = () => {
+interface AdminPanelProps {
+  /** Error returned by Supabase after a failed Google sign-in, if any. */
+  initialAuthError?: string | null;
+}
+
+const AdminPanel: React.FC<AdminPanelProps> = ({ initialAuthError = null }) => {
   const supabase = getSupabaseClient();
   const { categories, loading, error, usingFallback, reload } = useServiceMenu();
   const [session, setSession] = useState<Session | null>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [authError, setAuthError] = useState<string | null>(null);
+  const [authError, setAuthError] = useState<string | null>(initialAuthError);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null);
@@ -41,9 +46,36 @@ const AdminPanel: React.FC = () => {
       .filter(Boolean);
   }, []);
 
-  const isAdmin =
-    !!session?.user?.email &&
-    (adminEmails.length === 0 || adminEmails.includes(session.user.email.toLowerCase()));
+  // Who is an admin is decided by the database (public.is_admin()), the same
+  // rule that protects the menu tables. If that function has not been installed
+  // yet (supabase/admin_emails.sql), fall back to the VITE_ADMIN_EMAILS list.
+  const [adminCheck, setAdminCheck] = useState<'checking' | 'yes' | 'no'>('checking');
+  const sessionUserId = session?.user?.id;
+  const sessionEmail = session?.user?.email?.toLowerCase();
+
+  useEffect(() => {
+    if (!supabase || !sessionUserId) {
+      setAdminCheck('checking');
+      return;
+    }
+    let cancelled = false;
+    setAdminCheck('checking');
+    supabase.rpc('is_admin').then(({ data, error: rpcError }) => {
+      if (cancelled) return;
+      if (rpcError) {
+        const allowed =
+          !!sessionEmail && (adminEmails.length === 0 || adminEmails.includes(sessionEmail));
+        setAdminCheck(allowed ? 'yes' : 'no');
+      } else {
+        setAdminCheck(data === true ? 'yes' : 'no');
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [supabase, sessionUserId, sessionEmail, adminEmails]);
+
+  const isAdmin = adminCheck === 'yes';
 
   useEffect(() => {
     setEditableCategories(categories);
@@ -117,7 +149,7 @@ const AdminPanel: React.FC = () => {
     const { error: signInError } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: window.location.origin + '/#AdminPanel'
+        redirectTo: window.location.origin + '/'
       }
     });
 
@@ -157,7 +189,7 @@ const AdminPanel: React.FC = () => {
       setSavingId(null);
       return false;
     } else if (!data || data.length === 0) {
-      setSaveError('No rows updated. Ensure your account is listed in admin_users.');
+      setSaveError('No rows updated. Ensure your account is an admin (admin_emails or admin_users).');
       await reload();
       setSavingId(null);
       return false;
@@ -196,16 +228,23 @@ const AdminPanel: React.FC = () => {
       setSavingId(null);
       return false;
     } else if (!data || data.length === 0) {
-      setSaveError('No rows updated. Ensure your account is listed in admin_users.');
+      setSaveError('No rows updated. Ensure your account is an admin (admin_emails or admin_users).');
       await reload();
       setSavingId(null);
       return false;
     } else {
-      // Push price/duration changes to Square if this item is linked
+      // Push name/description/price/duration to Square if this item is linked
       if (item.squareItemId) {
-        pushToSquare(item.squareItemId, item.price, item.duration).catch(() => {
-          // Silent fail – Supabase is already updated, Square will catch up on next sync
+        const squareResult = await upsertInSquare({
+          squareItemId: item.squareItemId,
+          title: item.title,
+          description: item.description,
+          price: item.price,
+          duration: item.duration
         });
+        if (!squareResult.success) {
+          setSaveError(`Saved on the website, but Square was not updated: ${squareResult.error}`);
+        }
       }
       await reload();
       setSavingId(null);
@@ -254,20 +293,42 @@ const AdminPanel: React.FC = () => {
     const activeCat = editableCategories.find(c => c.id === categoryId);
     if (!activeCat) return;
 
-    const { error: insertError } = await supabase
+    setSaveError(null);
+
+    const newItem = {
+      title: newTitle.trim() || 'New Service',
+      description: newDescription.trim() || 'Service description',
+      price: newPrice,
+      duration: newDuration
+    };
+
+    // 1. Save on the website first so a Square sync can never create a duplicate row.
+    const { data: inserted, error: insertError } = await supabase
       .from('service_items')
       .insert({
         category_id: categoryId,
-        title: newTitle || 'New Service',
-        description: newDescription || 'Service description',
-        price: newPrice,
-        duration: newDuration,
+        ...newItem,
         sort_order: activeCat.items.length
-      });
+      })
+      .select('id')
+      .single();
 
     if (insertError) {
       setSaveError(insertError.message);
     } else {
+      // 2. Create the bookable service in Square, then link the two.
+      const squareResult = await upsertInSquare(newItem);
+      if (!squareResult.success || !squareResult.squareItemId) {
+        setSaveError(`Added to the website, but not to Square: ${squareResult.error || 'unknown error'}`);
+      } else if (inserted?.id) {
+        const { error: linkError } = await supabase
+          .from('service_items')
+          .update({ square_item_id: squareResult.squareItemId })
+          .eq('id', inserted.id);
+        if (linkError) {
+          setSaveError(`Added to Square, but could not link it on the website: ${linkError.message}`);
+        }
+      }
       await reload();
       setShowItemModal(null);
       setNewTitle('');
@@ -500,6 +561,14 @@ const AdminPanel: React.FC = () => {
           </div>
 
         </div>
+      </div>
+    );
+  }
+
+  if (adminCheck === 'checking') {
+    return (
+      <div className="min-h-screen bg-cream-50 flex items-center justify-center p-6 text-[#102319]">
+        <p className="text-sm text-forest-800/60">Checking access…</p>
       </div>
     );
   }

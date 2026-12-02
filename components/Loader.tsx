@@ -12,13 +12,13 @@ const Loader: React.FC = () => {
           clearInterval(progressInterval);
           return 100;
         }
-        return prev + 1;
+        return prev + 2;
       });
     }, 20);
 
     const timer = setTimeout(() => {
       setIsVisible(false);
-    }, 2500);
+    }, 1400);
 
     return () => {
       clearInterval(progressInterval);

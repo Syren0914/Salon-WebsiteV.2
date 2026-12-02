@@ -5,7 +5,7 @@ import Reveal from './Reveal';
 
 const Contact: React.FC = () => {
   return (
-    <section id={NavLink.CONTACT} className="bg-forest-900 text-cream-100 pt-32 pb-0 border-t border-forest-800 relative">
+    <section id={NavLink.CONTACT} className="bg-forest-900 text-cream-100 pt-24 md:pt-32 pb-0 border-t border-forest-800 relative">
        {/* Background pattern */}
        <div className="absolute inset-0 opacity-[0.03]" style={{backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '30px 30px'}}></div>
 
@@ -37,7 +37,7 @@ const Contact: React.FC = () => {
                    </div>
                    <div>
                      <h4 className="text-lg font-serif text-white mb-2">Inquiries</h4>
-                     <p className="leading-relaxed">hello@gloworganic.com<br/>+1 (703) 501-9963</p>
+                     <p className="leading-relaxed"><a href="mailto:hello@gloworganic.com" className="hover:text-white transition-colors">hello@gloworganic.com</a><br/><a href="tel:+17035019963" className="hover:text-white transition-colors">+1 (703) 501-9963</a></p>
                    </div>
                  </div>
 
@@ -53,11 +53,6 @@ const Contact: React.FC = () => {
                  </div>
               </div>
 
-              <div className="mt-16 flex gap-8 pl-4">
-                 {['Instagram', 'Pinterest', 'Spotify'].map(social => (
-                   <a key={social} href="#" className="text-xs uppercase tracking-widest text-forest-500 hover:text-white transition-colors">{social}</a>
-                 ))}
-              </div>
             </div>
           </Reveal>
 
@@ -118,10 +113,10 @@ const Contact: React.FC = () => {
            <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 md:translate-x-0 md:left-12 bg-white/95 backdrop-blur-md p-6 md:p-8 rounded-2xl shadow-2xl max-w-xs w-[90%] md:w-auto border border-white/50 transition-all duration-500 md:hover:-translate-y-2">
               <h4 className="font-serif text-forest-900 text-2xl mb-2">Find Us</h4>
               <p className="text-forest-800/70 text-sm mb-6 leading-relaxed">
-                Located in the heart of the district, offering a serene retreat from the city noise. Valet parking available.
+                1604 Village Market Blvd SE, Leesburg, VA. A calm, private studio for your treatment.
               </p>
               <a 
-                href="https://maps.google.com" 
+                href="https://www.google.com/maps/dir/?api=1&destination=1604+Village+Market+Blvd+SE+Leesburg+VA+20175" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="group inline-flex items-center text-xs font-bold uppercase tracking-widest text-sage-600 hover:text-forest-900 transition-colors"
@@ -140,17 +135,14 @@ const Contact: React.FC = () => {
       <div className="bg-forest-950 py-8 border-t border-forest-800/50">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center text-xs text-forest-500 uppercase tracking-wider">
           <div className="flex items-center gap-4">
-            <p>© 2024 Glow Organic.</p>
+            <p>© {new Date().getFullYear()} Glow Organic.</p>
             <a href="#AdminPanel" className="opacity-40 hover:opacity-100 transition-opacity">
                <div className="w-4 h-4 rounded-full border border-forest-500 flex items-center justify-center overflow-hidden">
                   <div className="w-2 h-2 bg-sage-500 rounded-full animate-pulse"></div>
                </div>
             </a>
           </div>
-          <div className="flex gap-8 mt-4 md:mt-0">
-            <a href="#" className="hover:text-cream-200 transition-colors">Privacy</a>
-            <a href="#" className="hover:text-cream-200 transition-colors">Terms</a>
-          </div>
+          <p className="mt-4 md:mt-0 normal-case tracking-normal font-serif italic text-base text-forest-500">Relax · Rejuvenate · Glow</p>
         </div>
       </div>
     </section>

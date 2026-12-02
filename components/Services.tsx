@@ -15,11 +15,11 @@ const Services: React.FC = () => {
   };
 
   return (
-    <section id={NavLink.SERVICES} className="py-32 bg-cream-50 relative">
+    <section id={NavLink.SERVICES} className="py-24 md:py-32 bg-cream-50 relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         
         {/* Header */}
-        <div className="text-center mb-24">
+        <div className="text-center mb-16 md:mb-20">
           <Reveal>
             <span className="text-sage-600 font-bold tracking-widest uppercase text-xs mb-4 block">Treatment Menu</span>
             <h2 className="text-5xl md:text-7xl font-serif text-forest-900 mb-6">
@@ -32,7 +32,7 @@ const Services: React.FC = () => {
         </div>
 
         {/* Menu Layout */}
-        {usingFallback && (
+        {usingFallback && import.meta.env.DEV && (
           <div className="mb-8 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
             Showing local fallback data. Connect Supabase to persist edits.
           </div>
@@ -61,26 +61,35 @@ const Services: React.FC = () => {
                 }`}
               >
                 <div 
-                  className="bg-white p-8 md:p-12 rounded-t-[3rem] rounded-b-xl border border-cream-200 shadow-sm flex flex-col h-full"
+                  className="bg-white p-7 sm:p-10 md:p-12 rounded-t-[3rem] rounded-b-2xl border border-cream-200 shadow-[0_20px_60px_-30px_rgba(15,41,34,0.25)] hover:shadow-[0_30px_70px_-30px_rgba(15,41,34,0.35)] transition-shadow duration-500 flex flex-col h-full"
                 >
-                  <div className="text-center mb-12">
-                     <h3 className="text-3xl font-serif text-forest-900 mb-3">{category.title}</h3>
-                     <div className="w-12 h-px bg-sage-300 mx-auto mb-4"></div>
-                     <p className="text-xs font-bold uppercase tracking-widest text-sage-500">{category.description}</p>
+                  <div className="text-center mb-10">
+                     <span className="block font-serif italic text-sage-400 text-lg mb-1">{String(idx + 1).padStart(2, '0')}</span>
+                     <h3 className="text-3xl md:text-4xl font-serif text-forest-900 mb-4">{category.title}</h3>
+                     <div className="flex items-center justify-center gap-3 mb-4">
+                       <span className="w-8 h-px bg-sage-300"></span>
+                       <span className="w-1.5 h-1.5 rotate-45 bg-gold-400"></span>
+                       <span className="w-8 h-px bg-sage-300"></span>
+                     </div>
+                     <p className="text-sm font-light text-forest-800/60 max-w-sm mx-auto">{category.description}</p>
                   </div>
 
-                  <div className="space-y-10 flex-grow">
+                  <div className="divide-y divide-cream-200 flex-grow">
                     {displayItems.map((item) => (
-                      <div key={item.id} className="group relative">
-                        <div className="flex justify-between items-baseline mb-2 relative z-10 bg-white">
-                          <h4 className="text-xl font-serif text-forest-900 group-hover:text-sage-700 transition-colors pr-4">{item.title}</h4>
-                          <div className="flex-grow border-b border-dotted border-cream-400 mx-4 opacity-50"></div>
-                          <span className="text-lg font-medium text-forest-900 flex-shrink-0">{item.price}</span>
+                      <div key={item.id} className="group py-7 first:pt-0 last:pb-0">
+                        <div className="flex items-baseline gap-4 mb-2">
+                          <h4 className="text-[1.35rem] leading-snug font-serif text-forest-900 group-hover:text-sage-600 transition-colors">{item.title}</h4>
+                          <div className="flex-grow border-b border-dotted border-sage-300/70 translate-y-[-4px] hidden sm:block"></div>
+                          <span className="ml-auto sm:ml-0 font-serif text-xl text-forest-900 flex-shrink-0">{item.price}</span>
                         </div>
-                        <div className="flex justify-between items-center gap-4">
-                           <p className="text-sm text-forest-800/60 font-light max-w-[80%] leading-relaxed">{item.description}</p>
-                           <span className="text-xs text-sage-500 uppercase tracking-wider flex-shrink-0">{item.duration}</span>
-                        </div>
+                        {item.description && (
+                          <p className="text-sm text-forest-800/60 font-light leading-relaxed mb-3">{item.description}</p>
+                        )}
+                        {item.duration && (
+                          <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.18em] text-sage-600 bg-sage-50 border border-sage-100 rounded-full px-3 py-1">
+                            {item.duration}
+                          </span>
+                        )}
                       </div>
                     ))}
                   </div>

@@ -51,8 +51,15 @@
                 600: '#4A6756',
               },
               forest: {
+                500: '#5E7F74',
+                700: '#2C5247',
                 800: '#1A3C34',
                 900: '#0F2922',
+                950: '#0A1D18',
+              },
+              gold: {
+                300: '#E3CFA4',
+                400: '#C9AE78',
               }
             },
             fontFamily: {
@@ -72,8 +79,29 @@
         background-color: #F9F9F7;
         color: #1A3C34;
       }
+      html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
       h1, h2, h3, h4, h5, h6 {
         font-family: 'Cormorant Garamond', serif;
+        text-wrap: balance;
+        letter-spacing: -0.01em;
+      }
+      p { text-wrap: pretty; }
+      a:focus-visible, button:focus-visible {
+        outline: 2px solid #6B8E78;
+        outline-offset: 3px;
+        border-radius: 9999px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
       }
       .scroll-smooth {
         scroll-behavior: smooth;

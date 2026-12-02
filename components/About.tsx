@@ -23,7 +23,7 @@ const About: React.FC = () => {
                   Rooted in Botanical Wisdom, <br/>
                   <span className="italic text-sage-600">Refined by Science.</span>
                 </h2>
-                <div className="space-y-6 text-forest-800/80 font-light text-lg leading-relaxed text-justify">
+                <div className="space-y-6 text-forest-800/80 font-light text-lg leading-relaxed">
                   <p>
                     Glow Organic was born from a desire to strip away the unnecessary. We believe that skincare shouldn't be complicated, nor should it be chemical-laden. It should be a moment of pause—a breath of fresh air for your skin and your spirit.
                   </p>
